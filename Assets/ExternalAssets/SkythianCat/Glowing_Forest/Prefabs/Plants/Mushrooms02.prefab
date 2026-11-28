@@ -140,6 +140,7 @@ GameObject:
   - component: {fileID: 23000013828234224}
   - component: {fileID: 3818907350792421605}
   - component: {fileID: 2609750108043287421}
+  - component: {fileID: 1616657746449117695}
   m_Layer: 0
   m_Name: Mushrooms02
   m_TagString: Untagged
@@ -256,3 +257,17 @@ CapsuleCollider:
   m_Height: 0.6247139
   m_Direction: 1
   m_Center: {x: 0.044314057, y: 0.16473317, z: -0.050295413}
+--- !u!114 &1616657746449117695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000013801618936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f1d68998da1b4841882ce69fc6bf72b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstantFloater
+  final_frequency: 1
+  amplitude: 0.22

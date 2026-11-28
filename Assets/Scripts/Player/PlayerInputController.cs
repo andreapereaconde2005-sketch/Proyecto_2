@@ -27,11 +27,13 @@ public class PlayerInputController : MonoBehaviour
     // ignorando al propio jugador, los enemigos o los proyectiles para que el apuntado no falle.
 
     private bool isGrounded;
+    private Animator anim; 
 
     void Start()
     {
         // Obtengo el Rigidbody del jugador para poder aplicarle fuerza al saltar
         rb = GetComponent<Rigidbody>();
+        anim = GetComponentInChildren<Animator>(); 
     }
 
     void Update() //cuidado con lo que ponemos aqui
@@ -57,6 +59,11 @@ public class PlayerInputController : MonoBehaviour
     
         // Uso Space.World para que el movimiento no se desvie cuando giro el personaje con el raton
         transform.Translate(new Vector3(directionX, 0, directionZ) * speed * Time.deltaTime, Space.World);
+
+        if (anim != null)
+        {
+            anim.SetBool("isWalking", move.sqrMagnitude > 0.01f);
+        }
     }
 
     private void Fire()
@@ -76,6 +83,11 @@ public class PlayerInputController : MonoBehaviour
         rb.AddForce(Vector3.up * thrustForce, ForceMode.Impulse);
         jump = false;
         isGrounded = false; // Marco que ya no toco el suelo hasta que vuelva a caer
+
+        if (anim != null)
+        {
+            anim.SetTrigger("Jump");
+        }
     }
 
     // Unity llama automaticamente a este metodo cuando pulso WASD o las flechas
