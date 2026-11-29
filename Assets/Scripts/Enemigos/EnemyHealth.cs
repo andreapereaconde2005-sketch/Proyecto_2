@@ -38,7 +38,7 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-        private void Die()
+    private void Die()
     {
         // Instancio el prefab de la explosion antes de destruir al enemigo:
         // - Instantiate: crea una copia del objeto en la escena en tiempo de ejecucion
